@@ -1,7 +1,7 @@
 {
   "version": 2,
   "buildCommand": "npx quasar build -m ssr",
-  "outputDirectory": "dist/ssr/www",
+  "outputDirectory": "dist/ssr/client",
   "rewrites": [{ "source": "/(.*)", "destination": "/api" }],
   "functions": {
     "api/index.js": {
