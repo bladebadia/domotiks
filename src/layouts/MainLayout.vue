@@ -5,7 +5,8 @@
         <q-resize-observer @resize="onBarResize" />
         <div class="col text-center text-weight-bold text-white">
           <p class="text-white subtitulo_responsivo">
-            ¡Bienvenido a Domotiks! Envíos gratis en pedidos superiores a 50€
+            ¡Bienvenido a Domotiks! Envíos baratos
+             en pedidos superiores a 50€
           </p>
         </div>
       </q-bar>
