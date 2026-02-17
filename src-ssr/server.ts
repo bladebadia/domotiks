@@ -80,9 +80,13 @@ export const injectDevMiddleware = defineSsrInjectDevMiddleware(({ app }) => {
  */
 export const listen = defineSsrListen(({ app, devHttpsApp, port }) => {
   const server = devHttpsApp || app;
-  return server.listen(port, () => {
-    console.log(`SSR Server @ http://localhost:${port}`);
-  });
+  if (process.env.DEV) {
+    return server.listen(port, () => {
+      console.log('Server listening at port ' + port);
+    });
+  }
+  // Producción: retorna el handler para Vercel
+  return { handler: server };
 });
 
 /**
