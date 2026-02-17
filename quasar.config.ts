@@ -80,7 +80,12 @@ export default defineConfig((/* ctx */) => {
     // Full list of options: https://v2.quasar.dev/quasar-cli-vite/quasar-config-file#devserver
     devServer: {
       // https: true,
-      open: true, // opens browser window automatically
+      open: true, // abre el navegador automáticamente
+      port: 9000, // puerto para HMR y Docker Compose
+      watch: {
+        usePolling: true,
+        interval: 1000, // opcional, intervalo en ms
+      },
     },
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file#framework
@@ -121,9 +126,7 @@ export default defineConfig((/* ctx */) => {
     // https://v2.quasar.dev/quasar-cli-vite/developing-ssr/configuring-ssr
     ssr: {
       prodPort: 3000,
-      middlewares: [
-        'render'
-      ],
+      middlewares: ['render'],
       extendSSRWebserverConf(esbuildConf) {
         esbuildConf.platform = 'node';
       },

@@ -1,0 +1,118 @@
+// Definición de variables CSS para tamaños de fuente responsivos
+:root {
+  --fs-titulo-min: 24px;
+  --fs-titulo-vw: 3vw;
+  --fs-titulo-max: 40px;
+
+  --fs-subtitulo-min: 12px;
+  --fs-subtitulo-vw: 2.4vw;
+  --fs-subtitulo-max: 24px;
+
+  --fs-texto-min: 12px;
+  --fs-texto-vw: 1.6vw;
+  --fs-texto-max: 22px;
+
+  /* Márgenes verticales */
+  --mg-v-min: 4px;
+  --mg-v-vw: 1.2vw;
+  --mg-v-max: 18px;
+
+  /* Márgenes horizontales */
+  --mg-h-min: 8px;
+  --mg-h-vw: 2.4vw;
+  --mg-h-max: 32px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --fs-titulo-max: 30px;
+    --fs-subtitulo-max: 24px;
+    --fs-texto-max: 14px;
+
+    --mg-v-max: 24px;
+    --mg-h-max: 40px;
+  }
+}
+
+// Clases de texto responsivo para uso general en la aplicación
+
+// Títulos responsivos
+.titulo_responsivo {
+  font-size: clamp(var(--fs-titulo-min), var(--fs-titulo-vw), var(--fs-titulo-max));
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.titulo_responsivo-lg {
+  font-size: clamp(32px, 6vw, 56px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.titulo_responsivo-sm {
+  font-size: clamp(20px, 4vw, 32px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+// Subtítulos responsivos
+.subtitulo_responsivo {
+  font-size: clamp(var(--fs-subtitulo-min), var(--fs-subtitulo-vw), var(--fs-subtitulo-max));
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.subtitulo_responsivo-lg {
+  font-size: clamp(14px, 2.5vw, 24px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.subtitulo_responsivo-sm {
+  font-size: clamp(12px, 1.1vw, 100px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+// Texto responsivo general
+.texto_responsivo {
+  font-size: clamp(var(--fs-texto-min), var(--fs-texto-vw), var(--fs-texto-max));
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.texto_responsivo-lg {
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.texto_responsivo-sm {
+  font-size: clamp(12px, 1.2vw, 16px);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+// Texto pequeño responsivo
+.texto_responsivo-xs {
+  font-size: clamp(11px, 0.9vw, 14px);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+/* Clase general de márgenes responsivos:
+   primer valor = top/bottom, segundo = left/right */
+.margenes_responsivos {
+  margin: clamp(var(--mg-v-min), var(--mg-v-vw), var(--mg-v-max))
+    clamp(var(--mg-h-min), var(--mg-h-vw), var(--mg-h-max));
+}
